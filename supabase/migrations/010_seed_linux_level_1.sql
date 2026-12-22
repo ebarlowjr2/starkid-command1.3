@@ -29,14 +29,14 @@ values
   'linux.level-1.prepare-for-launch',
   'linux',
   'Linux Level I — Prepare for Launch',
-  'A hands-on Linux course set in StarKid Command. Across seven terminal missions you prepare the spacecraft Aurora for launch using real commands — graded on the resulting system state, not the commands you type.',
+  'A hands-on Linux course set in StarKid Command. Across eight terminal missions you prepare the spacecraft Aurora for launch using real commands — graded on the resulting system state, not the commands you type — then pass a final launch-readiness review and authorize ignition.',
   'Learn Linux by getting the spacecraft Aurora ready to fly.',
   'Linux Systems',
   'linux',
   'cadet',
   45,
   200,
-  9,
+  10,
   array[
     'mission_brief',
     'terminal_mission',
@@ -46,10 +46,11 @@ values
     'terminal_mission',
     'terminal_mission',
     'terminal_mission',
-    'submission_prompt'
+    'terminal_mission',
+    'launch_sequence'
   ],
   'You are a cadet at StarKid Command, and the spacecraft Aurora is your responsibility to prepare for launch. Each stage is a real Linux terminal: you type commands, the system state changes, and mission control grades the result — not the exact commands you typed.',
-  'Operate a spacecraft Linux system through seven graded missions, using real commands to bring every launch system to READY.',
+  'Operate a spacecraft Linux system through eight graded missions, using real commands to bring every launch system to READY and authorize ignition.',
   array[
     'Report to Launch Operations (navigate the filesystem)',
     'Build the launch workspace (create directories)',
@@ -57,7 +58,8 @@ values
     'Assemble the flight crew (users & groups)',
     'Secure the launch keys (ownership & permissions)',
     'Run a flight-computer health check (capture diagnostics)',
-    'Verify mission processes (ps, grep, pipes)'
+    'Verify mission processes (ps, grep, pipes)',
+    'Pass final launch readiness and authorize ignition (troubleshooting capstone)'
   ],
   array['linux','terminal','launch','level-1'],
   'linux-level-1-prepare-for-launch',
