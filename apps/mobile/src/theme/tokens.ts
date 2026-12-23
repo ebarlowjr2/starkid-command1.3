@@ -11,6 +11,7 @@ export const colors = {
   dim: "rgba(234, 242, 255, 0.55)",
   accent: "#3DEBFF",
   cyan: "#3DEBFF",
+  cyanSoft: "#9FE8FF",
   magenta: "#FF4FD8",
   yellow: "#FFD166",
   green: "#45FF9A",
