@@ -18,7 +18,7 @@ export * from './domain/skyEvents/moon.js'
 
 export * from './domain/alerts/blog/blogService.js'
 
-export * from './domain/sketchbook/types.ts'
+export * from './domain/sketchbook/types.js'
 export * from './domain/sketchbook/sketchbookLogic.js'
 export * from './domain/sketchbook/sketchbookService.js'
 
