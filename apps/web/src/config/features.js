@@ -36,6 +36,15 @@ export const FEATURES = [
     color: "#f97316",
   },
   {
+    id: "engineering-sketchbook",
+    title: "Engineering Sketchbook",
+    description: "Open a hand-drawn schematic and explore it part by part.",
+    route: "/explore/engineering-sketchbook",
+    thumbnail: "/thumbs/engineering-sketchbook.png",
+    status: "live",
+    color: "#f59e0b",
+  },
+  {
     id: "artemis",
     title: "Artemis Program",
     description: "Mission control dashboard for NASA's lunar program. Track Artemis I-IV, crew, and systems.",

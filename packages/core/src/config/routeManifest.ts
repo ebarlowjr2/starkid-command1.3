@@ -20,6 +20,8 @@ export const ROUTE_MANIFEST = {
   MISSION_ALERTS: 'Mission Alerts',
   ROCKETS: 'Rockets',
   ROCKET_DETAIL: 'Rocket Detail',
+  SKETCHBOOK: 'Engineering Sketchbook',
+  SKETCHBOOK_DETAIL: 'Sketchbook Detail',
   SPACECRAFT_HUB: 'Spacecraft Hub',
   SPACECRAFT_DETAIL: 'Spacecraft Detail',
   COMET: 'C.O.M.E.T.',

@@ -82,6 +82,12 @@ export default function ExploreHubV2({ navigation }: any) {
               onPress={() => navigation?.navigate?.(ROUTE_MANIFEST.ROCKETS)}
             />
             <ExploreTile
+              icon="✏️"
+              title="Engineering Sketchbook"
+              subtitle="Hand-drawn schematics, explored part by part."
+              onPress={() => navigation?.navigate?.(ROUTE_MANIFEST.SKETCHBOOK)}
+            />
+            <ExploreTile
               icon="🪐"
               title="Visit Another Planet"
               subtitle="Planetary command centers and destinations."

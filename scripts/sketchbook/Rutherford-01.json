@@ -1,0 +1,65 @@
+{
+  "slug": "rutherford-electric-pumps",
+  "issueNumber": 1,
+  "title": "Battery-powered rocket pumps",
+  "organization": "Rocket Lab",
+  "vehicle": "Electron",
+  "system": "Rutherford engine",
+  "category": "Propulsion",
+  "illustrationType": "principle",
+  "tags": ["electric pumps", "liquid oxygen", "LOX", "kerosene", "RP-1", "batteries", "motors"],
+  "status": "draft",
+  "publishedAt": null,
+  "summary": "How do batteries help a rocket lift off? Follow the power and propellant paths through Rocket Lab’s Rutherford engine.",
+  "explanation": "On Electron, lithium-polymer batteries power two brushless DC motors. Each turns a pump. One delivers kerosene and the other delivers liquid oxygen. The propellants burn together in the chamber. The nozzle accelerates the exhaust downward, pushing the rocket upward.",
+  "asset": {
+    "localFile": "assets/StarKid-Rutherford-Electric-Pumps.png",
+    "masterFile": "assets/StarKid-Rutherford-Electric-Pumps.svg",
+    "width": 2464,
+    "height": 3080,
+    "alt": "Rutherford engine schematic. The battery at the top powers two motors. One pumps kerosene and one pumps liquid oxygen to a chamber above the bell nozzle.",
+    "transcript": "At top center, a lithium-polymer battery pack supplies two brushless DC motors along dashed power lines. Each motor drives a pump via a shaft. On the left, solid arrows trace RP-1 kerosene from its tank through the fuel pump and fuel valve. On the right, liquid oxygen, or LOX, passes through its own pump and valve. Both paths reach the injector. The propellants mix and burn in the combustion chamber. Hot gas passes through the narrow throat and expands down the bell nozzle. The thrust arrow points up.",
+    "illustrationNote": "Simplified flow diagram, not to scale. Component positions and internal details are illustrative."
+  },
+  "tourTitle": "Follow the flow",
+  "stops": [
+    {
+      "id": "battery",
+      "label": "Battery pack",
+      "text": "Start at the lightning bolt. The dashed lines carry electrical power from the batteries to two motors.",
+      "rect": [0.33, 0.117, 0.34, 0.336]
+    },
+    {
+      "id": "fuel",
+      "label": "Fuel pump",
+      "text": "On the left, the motor spins a shaft. The pump pushes RP-1, a refined kerosene, toward the fuel valve.",
+      "rect": [0.029, 0.273, 0.39, 0.316]
+    },
+    {
+      "id": "oxygen",
+      "label": "Oxygen pump",
+      "text": "The second pump moves liquid oxygen, or LOX. Carrying its own oxygen lets the engine burn fuel above the atmosphere.",
+      "rect": [0.586, 0.273, 0.387, 0.304]
+    },
+    {
+      "id": "injector",
+      "label": "Injector and chamber",
+      "text": "The injector sprays the two liquids into the chamber, where they mix and burn. The hot gas pushes toward the narrow throat.",
+      "rect": [0.337, 0.463, 0.326, 0.253]
+    },
+    {
+      "id": "nozzle",
+      "label": "Bell nozzle",
+      "text": "Hot gas speeds through the throat and expands in the bell. As exhaust shoots down, the rocket is pushed up.",
+      "rect": [0.283, 0.663, 0.435, 0.278]
+    }
+  ],
+  "reflection": {
+    "question": "You weigh a sealed battery, run a pump, then let the battery cool to its starting temperature. On a perfect scale, would it weigh less, more or the same?",
+    "answer": "Slightly less. Stored energy contributes to mass. As energy leaves the battery, its mass drops by a tiny amount. A net loss of one kilowatt-hour amounts to about 40 billionths of a gram."
+  },
+  "sources": [
+    {"label": "Rocket Lab · Electron Payload User Guide, p. 13", "url": "https://rocketlabcorp.com/assets/Rocket-Lab-Electron-Payload-User-Guide-8.0.pdf#page=13"},
+    {"label": "OpenStax · Relativistic energy", "url": "https://openstax.org/books/college-physics-2e/pages/28-6-relativistic-energy"}
+  ]
+}

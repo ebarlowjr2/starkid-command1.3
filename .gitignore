@@ -7,9 +7,6 @@ dist
 .env
 .env.*
 .DS_Store
-node_modules
-dist
-.vercel
-.env
-.env.*
-.DS_Store
+
+# Engineering Sketchbook: unpublished source artwork (supplied via handoff, never committed)
+scripts/sketchbook/assets/
