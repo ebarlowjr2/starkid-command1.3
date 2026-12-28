@@ -28,10 +28,16 @@ export function parseBody(req) {
   return req.body
 }
 
-// Writes require the ops key when OPS_ACCESS_KEY is configured.
+// Writes require the ops key. If no key is configured, permit writes ONLY against
+// the local in-memory dev store — never allow unauthenticated writes to a real
+// (Supabase-backed) deployment, which would leave the admin API publicly writable.
 export function requireOps(req, res) {
   const opsKey = process.env.OPS_ACCESS_KEY
-  if (!opsKey) return true
+  if (!opsKey) {
+    if (!isSupabaseConfigured()) return true
+    res.status(503).json({ error: 'OPS_ACCESS_NOT_CONFIGURED' })
+    return false
+  }
   if (req.headers['x-ops-key'] === opsKey) return true
   res.status(401).json({ error: 'OPS_ACCESS_REQUIRED' })
   return false
@@ -47,6 +53,15 @@ export function slugify(value = '') {
 }
 
 // ---- normalization + validation ----
+
+// Persist only storage paths. Signed/base64 URLs (thumbUrl/fullUrl) are transient —
+// minted on read — so they must never be written into the row's asset JSONB.
+function mediaPaths(media = {}) {
+  const out = {}
+  if (media && media.thumbPath) out.thumbPath = media.thumbPath
+  if (media && media.fullPath) out.fullPath = media.fullPath
+  return out
+}
 
 // Accepts either camelCase (from the admin client) or snake_case and returns a DB row.
 export function normalizeEntry(input = {}) {
@@ -70,7 +85,7 @@ export function normalizeEntry(input = {}) {
       alt: asset.alt || '',
       transcript: asset.transcript || '',
       illustrationNote: asset.illustrationNote || '',
-      media: asset.media || {},
+      media: mediaPaths(asset.media),
     },
     tour_title: input.tourTitle || input.tour_title || 'Follow the flow',
     stops: Array.isArray(input.stops) ? input.stops : [],
@@ -145,7 +160,7 @@ export async function storeMedia({ slug, thumbBase64, fullBase64, contentType = 
 
 // Inject short-lived signed URLs for an entry's media. Safe to call for any entry
 // the caller is already authorized to see (public endpoints only return published).
-export async function signEntryMedia(entry) {
+export async function signEntryMedia(entry, { thumbOnly = false } = {}) {
   const media = entry?.asset?.media
   if (!media || (!media.thumbPath && !media.fullPath)) return entry
 
@@ -157,7 +172,7 @@ export async function signEntryMedia(entry) {
         media: {
           ...media,
           thumbUrl: media.thumbPath ? memory.media.get(media.thumbPath) || '' : '',
-          fullUrl: media.fullPath ? memory.media.get(media.fullPath) || '' : '',
+          fullUrl: !thumbOnly && media.fullPath ? memory.media.get(media.fullPath) || '' : '',
         },
       },
     }
@@ -170,7 +185,10 @@ export async function signEntryMedia(entry) {
     if (error) return ''
     return data?.signedUrl || ''
   }
-  const [thumbUrl, fullUrl] = await Promise.all([sign(media.thumbPath), sign(media.fullPath)])
+  const [thumbUrl, fullUrl] = await Promise.all([
+    sign(media.thumbPath),
+    thumbOnly ? Promise.resolve('') : sign(media.fullPath),
+  ])
   return { ...entry, asset: { ...entry.asset, media: { ...media, thumbUrl, fullUrl } } }
 }
 
@@ -197,7 +215,9 @@ export async function listEntries({ includeDrafts = false } = {}) {
   } else {
     entries = memory.entries.filter((e) => includeDrafts || e.status === 'published')
   }
-  return Promise.all(entries.map(signEntryMedia))
+  // Public list renders thumbnails only, so skip minting full-res signed URLs there;
+  // admin (includeDrafts) needs the full image for the editor preview.
+  return Promise.all(entries.map((e) => signEntryMedia(e, { thumbOnly: !includeDrafts })))
 }
 
 export async function getEntry(slug, { includeDrafts = false } = {}) {

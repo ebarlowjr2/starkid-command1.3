@@ -87,6 +87,19 @@ export default function SketchbookAdminPage() {
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }))
   const setAsset = (patch) => setDraft((d) => ({ ...d, asset: { ...d.asset, ...patch } }))
 
+  // Only storage paths belong in a persisted entry; the signed/base64 URLs held in
+  // draft.asset.media are transient (minted on read), so never send them to the API.
+  const stripMedia = (entry) => ({
+    ...entry,
+    asset: {
+      ...entry.asset,
+      media: {
+        ...(entry.asset?.media?.thumbPath ? { thumbPath: entry.asset.media.thumbPath } : {}),
+        ...(entry.asset?.media?.fullPath ? { fullPath: entry.asset.media.fullPath } : {}),
+      },
+    },
+  })
+
   const saveKey = () => { sessionStorage.setItem('ops_session', opsKey); load() }
 
   const newEntry = () => { setDraft(emptyEntry()); nav('/admin/sketchbook'); setMessage(''); setError('') }
@@ -127,16 +140,17 @@ export default function SketchbookAdminPage() {
   const onRectDraw = (e) => {
     if (armed < 0 || !imgWrapRef.current) return
     const start = imgWrapRef.current.getBoundingClientRect()
-    const x0 = (e.clientX - start.left) / start.width
-    const y0 = (e.clientY - start.top) / start.height
+    const unit = (v) => Math.max(0, Math.min(1, v)) // keep normalized coords inside the sheet
+    const x0 = unit((e.clientX - start.left) / start.width)
+    const y0 = unit((e.clientY - start.top) / start.height)
     const move = (ev) => {
-      const x1 = (ev.clientX - start.left) / start.width
-      const y1 = (ev.clientY - start.top) / start.height
+      const x1 = unit((ev.clientX - start.left) / start.width)
+      const y1 = unit((ev.clientY - start.top) / start.height)
       const rect = [
-        Math.max(0, Math.min(x0, x1)),
-        Math.max(0, Math.min(y0, y1)),
-        Math.min(1, Math.abs(x1 - x0)),
-        Math.min(1, Math.abs(y1 - y0)),
+        Math.min(x0, x1),
+        Math.min(y0, y1),
+        Math.abs(x1 - x0),
+        Math.abs(y1 - y0),
       ]
       setDraft((d) => {
         const stops = [...d.stops]
@@ -165,10 +179,12 @@ export default function SketchbookAdminPage() {
     if (!normalized) return
     setBusy(true); setError(''); setMessage('')
     try {
-      const exists = entries.some((e) => e.slug === normalized.slug)
-      const saved = exists
-        ? await updateSketch(normalized.slug, normalized, opsKey)
-        : await createSketch(normalized, opsKey)
+      // Identity is the route slug we're editing, not the (possibly renamed) draft
+      // slug — otherwise renaming the slug would create a duplicate instead of updating.
+      const editing = Boolean(slug) && entries.some((e) => e.slug === slug)
+      const saved = editing
+        ? await updateSketch(slug, stripMedia(normalized), opsKey)
+        : await createSketch(stripMedia(normalized), opsKey)
       setMessage('Saved as draft.')
       await load()
       nav(`/admin/sketchbook/${saved.slug}`)
@@ -180,8 +196,8 @@ export default function SketchbookAdminPage() {
   const doPublish = async () => {
     setBusy(true); setError(''); setMessage('')
     try {
-      await updateSketch(normalized.slug, normalized, opsKey) // persist latest edits first
-      await publishSketch(normalized.slug, opsKey)
+      const saved = await updateSketch(slug || normalized.slug, stripMedia(normalized), opsKey) // persist latest edits first
+      await publishSketch(saved.slug, opsKey)
       setMessage('Published. Both apps will show it on next fetch.')
       await load()
     } catch (e) { setError(e.message) } finally { setBusy(false) }
