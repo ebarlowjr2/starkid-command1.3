@@ -29,6 +29,8 @@ import RocketsScreen from './src/screens/RocketsScreen'
 import RocketDetailScreen from './src/screens/RocketDetailScreen'
 import SpacecraftHubScreen from './src/screens/SpacecraftHubScreen'
 import SpacecraftDetailScreen from './src/screens/SpacecraftDetailScreen'
+import SketchbookHubScreen from './src/screens/SketchbookHubScreen'
+import SketchbookDetailScreen from './src/screens/SketchbookDetailScreen'
 import PlanetDetailScreen from './src/screens/PlanetDetailScreen'
 import UpdatesHubScreen from './src/screens/UpdatesHubScreen'
 import UpdatesNewsScreen from './src/screens/UpdatesNewsScreen'
@@ -239,6 +241,8 @@ export default Sentry.wrap(function App() {
         <Stack.Screen name={ROUTE_MANIFEST.ROCKET_DETAIL} component={RocketDetailScreen} />
         <Stack.Screen name={ROUTE_MANIFEST.SPACECRAFT_HUB} component={SpacecraftHubScreen} />
         <Stack.Screen name={ROUTE_MANIFEST.SPACECRAFT_DETAIL} component={SpacecraftDetailScreen} />
+        <Stack.Screen name={ROUTE_MANIFEST.SKETCHBOOK} component={SketchbookHubScreen} />
+        <Stack.Screen name={ROUTE_MANIFEST.SKETCHBOOK_DETAIL} component={SketchbookDetailScreen} />
         <Stack.Screen name={ROUTE_MANIFEST.UPDATES_HUB} component={UpdatesHubScreen} />
         <Stack.Screen name={ROUTE_MANIFEST.UPDATES_NEWS} component={UpdatesNewsScreen} />
         <Stack.Screen name={ROUTE_MANIFEST.UPDATES_BLOG} component={UpdatesBlogScreen} />

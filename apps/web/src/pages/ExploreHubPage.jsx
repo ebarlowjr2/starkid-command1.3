@@ -49,6 +49,7 @@ function FeatureCard({ feature, onNavigate }) {
           {feature.id === "sky-events" && "🌠"}
           {feature.id === "tonights-mission" && "🔭"}
           {feature.id === "comets" && "☄️"}
+          {feature.id === "engineering-sketchbook" && "✏️"}
         </div>
       </div>
 

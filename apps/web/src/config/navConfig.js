@@ -27,7 +27,8 @@ export const navSections = [
     items: [
       { label: 'Planets', to: '/planets' },
       { label: 'Beyond Solar System', to: '/beyond' },
-      { label: 'Rocket Science', to: '/rockets' }
+      { label: 'Rocket Science', to: '/rockets' },
+      { label: 'Engineering Sketchbook', to: '/explore/engineering-sketchbook' }
     ]
   },
   {

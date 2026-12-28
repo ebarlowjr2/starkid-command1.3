@@ -45,6 +45,9 @@ import ProfilePage from './pages/ProfilePage.jsx'
 import AuthCallbackPage from './pages/AuthCallbackPage.jsx'
 import SocialQueuePage from './pages/ops/SocialQueuePage.jsx'
 import ContentCommandCenterPage from './pages/admin/ContentCommandCenterPage.jsx'
+import EngineeringSketchbookPage from './pages/sketchbook/EngineeringSketchbookPage.jsx'
+import SketchbookDetailPage from './pages/sketchbook/SketchbookDetailPage.jsx'
+import SketchbookAdminPage from './pages/admin/SketchbookAdminPage.jsx'
 import LearningPreviewPage from './pages/dev/LearningPreviewPage.jsx'
 import LessonPlayerScreen from './features/learning/screens/LessonPlayerScreen.jsx'
 import CometWidget from './components/comet/CometWidget.jsx'
@@ -153,6 +156,8 @@ function AppShell() {
                     <Route path="/planets/mars" element={<MarsCommandCenterPage />} />
                     <Route path="/beyond" element={<BeyondSolarSystemPage />} />
                     <Route path="/rockets" element={<RocketsSectionPage />} />
+                    <Route path="/explore/engineering-sketchbook" element={<EngineeringSketchbookPage />} />
+                    <Route path="/explore/engineering-sketchbook/:slug" element={<SketchbookDetailPage />} />
                     <Route path="/rockets/launch-vehicles" element={<RocketsHubPage />} />
                     <Route path="/rockets/launch-vehicles/:rocketId" element={<RocketDetailPage />} />
                                       <Route path="/rockets/spacecraft" element={<SpacecraftHubPage />} />
@@ -201,6 +206,8 @@ function AppShell() {
                     <Route path="/admin/content/scheduled" element={<ContentCommandCenterPage />} />
                     <Route path="/admin/content/published" element={<ContentCommandCenterPage />} />
                     <Route path="/admin/content/:id" element={<ContentCommandCenterPage />} />
+                    <Route path="/admin/sketchbook" element={<SketchbookAdminPage />} />
+                    <Route path="/admin/sketchbook/:slug" element={<SketchbookAdminPage />} />
                     {import.meta.env.DEV ? (
                       <Route path="/dev/learning-preview" element={<LearningPreviewPage />} />
                     ) : null}

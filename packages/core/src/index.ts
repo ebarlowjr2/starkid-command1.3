@@ -18,6 +18,10 @@ export * from './domain/skyEvents/moon.js'
 
 export * from './domain/alerts/blog/blogService.js'
 
+export * from './domain/sketchbook/types.ts'
+export * from './domain/sketchbook/sketchbookLogic.js'
+export * from './domain/sketchbook/sketchbookService.js'
+
 export * from './domain/missions/missions.js'
 export * from './domain/missions/missionEngine.js'
 export * from './domain/missions/grading.ts'
