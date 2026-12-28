@@ -219,12 +219,18 @@ export default function SketchbookDetailPage() {
     return () => { alive = false }
   }, [slug])
 
-  // When expanded, lock scroll and allow Escape (handled in viewer when focused).
+  // When expanded, lock scroll and exit on Escape from anywhere — a document-level
+  // listener so it fires regardless of which viewer control holds focus.
   useEffect(() => {
     if (!expanded) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
+    const onKey = (e) => { if (e.key === 'Escape') setExpanded(false) }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      document.removeEventListener('keydown', onKey)
+    }
   }, [expanded])
 
   const canonical = useMemo(() => (entry ? buildCanonicalUrl(entry.slug, window.location.origin) : ''), [entry])
